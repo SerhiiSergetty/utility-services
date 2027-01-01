@@ -11,7 +11,7 @@ cardBtn.addEventListener("click", ()=>{
     console.log(previous, current, rateSum);
 
     const difference = current - previous;
-    const totalSum = difference * rateSum;
+    const totalSum = Math.round(difference * rateSum * 100) / 100;
     console.log(difference, totalSum);
 
     pMessage.textContent = `Витрачено ${difference} м³, вартість ${totalSum} pln`;

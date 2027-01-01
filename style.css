@@ -5,7 +5,6 @@
     --text-color: black;
     --background-card-color: white;
 }
-
 body{
     background-color:var(--background-color)
 }
@@ -18,7 +17,7 @@ input{
     border: 1px solid rgb(187, 187, 187);
     border-radius: 10px;
 }
-.cold-water{
+#card{
     background-color:var(--background-card-color);
     padding: 14px;
     border-radius: 10px;
