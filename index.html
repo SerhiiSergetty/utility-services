@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,24 +8,28 @@
 </head>
 <body>
     <!--Холодна вода-->
+    <form class="form-cold-water">
     <div class="cold-water" id="card">
-    <h1 class="heading-cold-water">Холодна вода</h1>
+    <h1 class="heading-cold-water" >Холодна вода</h1>
+
     <label for="visit">Місяць/Рік</label>
     <input type="month" id="visit">
-    <br>
+
     <label for="previous-figure">Попередній показник</label>
-    <input type="number" id="previous-figure">
-    <br>
+    <input type="number" id="previous-figure" step="0.001">
+
     <label for="current-figure">Поточний показник</label>
-    <input type="number" id="current-figure">
-    <br>
+    <input type="number" id="current-figure" step="0.001">
+
     <label for="rate">Тариф за 1 м³</label>
     <input type="number" id="rate" step="0.01">
-    <br>
+
     <button type="button" id="count" class="btn-cold-water">Порахувати</button>
     <p id="message"></p>
-    </div>
 
+    <ul id="cold-water-list"></ul>
+    </div>
+</form>
     <!--Гаряча вода-->
     <!--<div class="hot-water">
         <h1 class="heading-hot-water">Гаряча вода</h1>

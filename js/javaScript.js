@@ -4,7 +4,15 @@ const currentFigure = document.querySelector("#current-figure");
 const rate = document.querySelector("#rate");
 const pMessage = document.querySelector("#message");
 const dateMonth = document.querySelector("#visit"); 
-const arrayOfValues = [];
+const waterColdList = document.querySelector("#cold-water-list");
+const arrayOfValues = JSON.parse(localStorage.getItem("item-cold-water")) || [];
+
+for(const itemWater of arrayOfValues){
+    const item = document.createElement("li");
+    item.textContent = `${itemWater.date}: ${itemWater.difference} м³, ${itemWater.totalSum} pln`;
+    waterColdList.append(item);
+}
+
 
 cardBtn.addEventListener("click", ()=>{
     const previous = Number(previousFigure.value);
@@ -21,6 +29,10 @@ cardBtn.addEventListener("click", ()=>{
     pMessage.textContent = "Поточний показник не може бути меншим за попередній показник";
     return;
 }
+if(rateSum <= 0){
+    pMessage.textContent = "Тариф має бути більшим за нуль";
+    return;
+}
     const difference = Math.round((current - previous) * 1000) / 1000;
     const totalSum = Math.round(difference * rateSum * 100) / 100;
     console.log(difference, totalSum);
@@ -30,6 +42,13 @@ cardBtn.addEventListener("click", ()=>{
     
     arrayOfValues.push({previous: previous, current: current, rate: rateSum, difference: difference, totalSum: totalSum, date: date});
         console.log(arrayOfValues);
+        
+    localStorage.setItem("item-cold-water", JSON.stringify(arrayOfValues));
+
+        const listItem = document.createElement("li");
+        listItem.textContent = `${date}: ${difference} м³, ${totalSum} pln`;
+        waterColdList.append(listItem);
+
         
 });
 

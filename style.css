@@ -1,12 +1,11 @@
 :root{
     --background-color: #e8f4fd;
     --btn-color: #afdaf8;
-    --card-color: white;
     --text-color: black;
     --background-card-color: white;
 }
 body{
-    background-color:var(--background-color)
+    background-color:var(--background-color);
 }
 input{
     display: block;
@@ -16,6 +15,7 @@ input{
     margin-top: 4px;
     border: 1px solid rgb(187, 187, 187);
     border-radius: 10px;
+    margin-bottom: 10px;
 }
 #card{
     background-color:var(--background-card-color);
